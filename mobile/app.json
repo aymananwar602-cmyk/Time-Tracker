@@ -2,6 +2,7 @@
   "expo": {
     "name": "Time Tracker",
     "slug": "time-tracker",
+    "owner": "ayman26",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -30,6 +31,7 @@
       ],
       ["expo-notifications", { "color": "#5B91A3", "defaultChannel": "reminders" }]
     ],
+    "extra": { "eas": { "projectId": "9e07bfbd-c34b-423e-8b6c-16131ad7a4bd" } },
     "experiments": { "typedRoutes": true, "reactCompiler": true }
   }
 }
