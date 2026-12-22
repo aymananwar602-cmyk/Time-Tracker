@@ -1,0 +1,15 @@
+/* Browser preview only. Phones ignore this file. */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+input:focus,
+input:focus-visible {
+  outline: none !important;
+}
+
+input:-webkit-autofill {
+  transition: background-color 100000s;
+}

@@ -1,0 +1,254 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/red-hat-display';
+@import '@fontsource-variable/red-hat-text';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Palette: navy #131B2B, deep blue #2F4A63, muted blue #5B91A3, mint #CFEAE0. */
+:root {
+  --canvas: #e9f0f1;
+  --glow: #cfe0e4;
+  --panel: rgb(255 255 255 / 0.72);
+  --raised: #fbfdfd;
+  --well: rgb(47 74 99 / 0.07);
+  --line: rgb(47 74 99 / 0.16);
+  --ink: #131b2b;
+  --soft: #41596c;
+  --faint: #5a7080;
+  --action: #2f4a63;
+  --action-ink: #ffffff;
+  --good: #1f6b54;
+  --good-fill: #cfeae0;
+  --working: #6fb59d;
+  --done: #4a8196;
+  --warn: #8f5a0c;
+  --warn-fill: #f6e4c3;
+  --over: #b9791c;
+  --bad: #a63c2e;
+  --bad-fill: #f7dad5;
+  --shade: 0 1px 2px rgb(19 27 43 / 0.05), 0 12px 32px -12px rgb(19 27 43 / 0.16);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --canvas: #131b2b;
+  --glow: #2f4a63;
+  --panel: rgb(135 172 190 / 0.09);
+  --raised: #1d2a3d;
+  --well: rgb(207 234 224 / 0.06);
+  --line: rgb(207 234 224 / 0.12);
+  --ink: #eef6f4;
+  --soft: #b4c8d0;
+  --faint: #8ea6b4;
+  --action: #cfeae0;
+  --action-ink: #131b2b;
+  --good: #cfeae0;
+  --good-fill: rgb(207 234 224 / 0.14);
+  --working: #cfeae0;
+  --done: #5b91a3;
+  --warn: #ecc27f;
+  --warn-fill: rgb(227 176 98 / 0.16);
+  --over: #e3b062;
+  --bad: #f3a898;
+  --bad-fill: rgb(238 145 130 / 0.16);
+  --shade: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 20px 40px -24px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Red Hat Text Variable', system-ui, sans-serif;
+  --font-display: 'Red Hat Display Variable', system-ui, sans-serif;
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-well: var(--well);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-faint: var(--faint);
+  --color-action: var(--action);
+  --color-action-ink: var(--action-ink);
+  --color-good: var(--good);
+  --color-good-fill: var(--good-fill);
+  --color-working: var(--working);
+  --color-done: var(--done);
+  --color-warn: var(--warn);
+  --color-warn-fill: var(--warn-fill);
+  --color-over: var(--over);
+  --color-bad: var(--bad);
+  --color-bad-fill: var(--bad-fill);
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+  }
+  body {
+    min-height: 100dvh;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    background:
+      radial-gradient(90rem 40rem at 85% -10%, var(--glow), transparent 65%),
+      radial-gradient(60rem 40rem at -10% 110%, color-mix(in srgb, var(--glow) 60%, transparent), transparent 60%)
+      fixed;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  button, select, [role='button'] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--done);
+    outline-offset: 2px;
+  }
+}
+
+@utility glass {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shade);
+}
+
+@utility field {
+  height: 2.5rem;
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid var(--line);
+  background: var(--well);
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--ink);
+  &::placeholder {
+    color: var(--faint);
+  }
+  & option {
+    background: var(--raised);
+  }
+}
+
+/* A soft light that sweeps across while content loads. */
+@utility skeleton {
+  border-radius: 0.5rem;
+  background: linear-gradient(100deg, var(--well) 30%, color-mix(in srgb, var(--well), var(--ink) 7%) 50%, var(--well) 70%)
+    var(--well);
+  background-size: 220% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Surfaces that react to the pointer: they lift a little, never jump. */
+@utility lift {
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 200ms,
+    border-color 200ms;
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--done) 45%, var(--line));
+    }
+  }
+}
+
+/* Content that arrives: pages, panels, cards. --delay staggers groups. */
+@utility enter {
+  animation: appear 420ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Break time inside a bar: paused, not empty. */
+@utility hatched {
+  background: repeating-linear-gradient(-45deg, var(--faint) 0 1.5px, transparent 1.5px 5px);
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sink {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes drop {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+dialog[open] {
+  animation: appear 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+dialog[open]::backdrop {
+  animation: fade 200ms ease-out;
+}
+dialog[data-closing] {
+  animation: sink 160ms ease-in forwards;
+}
+dialog[data-closing]::backdrop {
+  animation: fade 160ms ease-in reverse forwards;
+}
+@media (max-width: 39.99rem) {
+  dialog[open] {
+    animation: rise 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  dialog[data-closing] {
+    animation: drop 180ms ease-in forwards;
+  }
+}
+dialog::backdrop {
+  background: rgb(10 15 25 / 0.6);
+  backdrop-filter: blur(6px);
+}
+
+/* Charts: bars grow from the axis, one after another. */
+.bar-grow {
+  transform-origin: bottom;
+  animation: grow 560ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}

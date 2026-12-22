@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Time Tracker",
+    "slug": "time-tracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "timetracker",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#131B2B",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.orderking.timetracker" },
+    "android": {
+      "package": "com.orderking.timetracker",
+      "adaptiveIcon": { "backgroundColor": "#131B2B", "foregroundImage": "./assets/images/adaptive-icon.png" }
+    },
+    "web": { "output": "single", "favicon": "./assets/images/icon.png" },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      "expo-status-bar",
+      ["expo-splash-screen", { "image": "./assets/images/splash.png", "imageWidth": 140, "backgroundColor": "#131B2B" }],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a profile photo so your team recognises you.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      ["expo-notifications", { "color": "#5B91A3", "defaultChannel": "reminders" }]
+    ],
+    "experiments": { "typedRoutes": true, "reactCompiler": true }
+  }
+}

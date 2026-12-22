@@ -1,0 +1,10 @@
+{
+  "name": "time-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}
