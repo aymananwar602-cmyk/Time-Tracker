@@ -14,6 +14,7 @@ breaks on their phone. Managers see it live, correct or approve it, plan shifts 
 
 - Dashboard: https://time-tracker-dashboard-two.vercel.app
 - API docs: https://time-tracker-api-seven.vercel.app/docs
+- Android app (APK, EAS Build): https://expo.dev/accounts/ayman26/projects/time-tracker/builds/7cf68937-265a-4f65-9c10-7aee83e68aff
 - Database: hosted Supabase project (Postgres, Auth, Storage, Realtime)
 
 Sign in with any account from [Test accounts](#test-accounts).
