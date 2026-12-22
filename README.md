@@ -10,6 +10,14 @@ breaks on their phone. Managers see it live, correct or approve it, plan shifts 
 | [`/dashboard`](dashboard) | Dashboard for managers and admins | React, Vite, Tailwind CSS 4, TypeScript |
 | [`/database`](database) | Migrations, access rules and demo data | Supabase (PostgreSQL, Auth, Storage, Realtime) |
 
+## Live
+
+- Dashboard: https://time-tracker-dashboard-two.vercel.app
+- API docs: https://time-tracker-api-seven.vercel.app/docs
+- Database: hosted Supabase project (Postgres, Auth, Storage, Realtime)
+
+Sign in with any account from [Test accounts](#test-accounts).
+
 ## Videos
 
 - [Walkthrough](https://drive.google.com/drive/folders/17bH7uou245pyN45CIXAG3A6r8xmXV2P8?usp=drive_link):
